@@ -14,9 +14,10 @@ from pydantic import BaseModel, Field
 class SkillSource(str, Enum):
     """Enumeration of valid skill source origins."""
 
-    internal = "internal"
-    external = "external"
-    clawhub = "clawhub"
+    INTERNAL = "internal"
+    EXTERNAL = "external"
+    CLAWHUB = "clawhub"
+    CUSTOM = "custom"
 
 
 class Skill(BaseModel):
@@ -49,23 +50,10 @@ class Skill(BaseModel):
 
 
 class SkillRegistry(BaseModel):
-    """
-    A registry that holds a collection of Skill entries and supports label-based lookup.
-
-    Attributes:
-        skills: List of all registered Skill objects.
-    """
+    """In-memory registry of skills. Loading from DB or file is handled by a separate loader/repository layer."""
 
     skills: List[Skill] = Field(default_factory=list, description="All registered skills")
 
-    def find_by_label(self, label: str) -> List[Skill]:
-        """
-        Return all skills that include the given label.
-
-        Args:
-            label: The label string to filter by.
-
-        Returns:
-            A list of Skill objects whose labels contain the specified label.
-        """
-        return [skill for skill in self.skills if label in skill.labels]
+    def find_by_label(self, label: str) -> List["Skill"]:
+        """Return all skills that have the given label (exact match)."""
+        return [s for s in self.skills if label in s.labels]
