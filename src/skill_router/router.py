@@ -13,10 +13,11 @@ from __future__ import annotations
 
 from typing import List
 
+from .base_router import BaseSkillRouter
 from .schema import Skill, SkillRegistry
 
 
-class LabelSkillRouter:
+class LabelSkillRouter(BaseSkillRouter):
     """
     Routes skills by label intersection.
 

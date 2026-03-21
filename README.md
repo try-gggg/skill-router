@@ -20,6 +20,19 @@ pip install -r requirements.txt
 
 ## Design Decisions
 
+### 2026-03-21 — Router Interface is Implementation-Agnostic
+
+All router implementations must satisfy the `BaseSkillRouter` ABC:
+```python
+class BaseSkillRouter(ABC):
+    @abstractmethod
+    def route(self, context: RoutingContext) -> RoutingResult: ...
+```
+
+Consumer code must only depend on `BaseSkillRouter` and `RoutingContext` — never on a concrete class directly. This ensures future routers (capability-based, graph-based, etc.) are drop-in replacements.
+
+The CLI accepts `--router-type` (default: `label`) to select the implementation at runtime.
+
 ### 2026-03-21 — Label Taxonomy is Human-Managed
 
 Labels are a controlled vocabulary managed by the project owner (Richard). They are not auto-generated or inferred.

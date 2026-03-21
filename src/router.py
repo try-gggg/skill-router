@@ -9,11 +9,12 @@ from __future__ import annotations
 
 from typing import List
 
+from base_router import BaseSkillRouter
 from models import RoutingContext, RoutingResult
 from schema import Skill, SkillRegistry
 
 
-class LabelSkillRouter:
+class LabelSkillRouter(BaseSkillRouter):
     """Filters active skills from a SkillRegistry by label intersection.
 
     Given a list of labels, returns every enabled skill that carries ALL of

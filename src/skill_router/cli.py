@@ -3,6 +3,7 @@ cli.py - Typer CLI for label-skill-router.
 
 Usage:
     label-skill-router route --labels l1 --labels l2 [--max-results N] [--json]
+    label-skill-router route --labels l1 --router-type label [--max-results N] [--json]
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from .base_router import BaseSkillRouter
 from .router import LabelSkillRouter
 from .schema import Skill, SkillRegistry
 
@@ -25,6 +27,24 @@ app = typer.Typer(
 console = Console()
 
 DEFAULT_REGISTRY_PATH = Path("~/.clawtower/skill-registry.json")
+
+
+def _make_router(router_type: str, registry: SkillRegistry) -> BaseSkillRouter:
+    """Factory function to create a router by type.
+
+    Args:
+        router_type: The type of router to create. Currently supports "label".
+        registry: The SkillRegistry to route against.
+
+    Returns:
+        A BaseSkillRouter instance of the requested type.
+
+    Raises:
+        ValueError: If the router_type is not recognized.
+    """
+    if router_type == "label":
+        return LabelSkillRouter(registry)
+    raise ValueError(f"Unknown router type: {router_type}")
 
 
 @app.callback()
@@ -54,6 +74,11 @@ def route(
         "--json",
         help="Output raw JSON instead of a table.",
     ),
+    router_type: str = typer.Option(
+        "label",
+        "--router-type",
+        help="Router implementation to use. Choices: label.",
+    ),
 ) -> None:
     """Route skills by label intersection."""
     registry_path = registry.expanduser()
@@ -71,7 +96,7 @@ def route(
         raise typer.Exit(code=1)
 
     skill_registry = SkillRegistry(skills=skills)
-    router = LabelSkillRouter(skill_registry)
+    router: BaseSkillRouter = _make_router(router_type, skill_registry)
     results = router.route(labels, max_results=max_results)
 
     if not results:

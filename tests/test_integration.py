@@ -205,3 +205,19 @@ def test_integration_cli_missing_registry_file() -> None:
         ],
     )
     assert result.exit_code == 1
+
+
+def test_cli_router_type_label_works() -> None:
+    """Passing --router-type label explicitly succeeds with exit code 0."""
+    registry = _make_registry()
+    with tempfile.NamedTemporaryFile(
+        mode="w", suffix=".json", delete=False
+    ) as f:
+        f.write(_registry_json(registry))
+        tmp_path = f.name
+
+    result = runner.invoke(
+        app,
+        ["route", "--labels", "python", "--registry", tmp_path, "--router-type", "label"],
+    )
+    assert result.exit_code == 0, result.output

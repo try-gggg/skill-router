@@ -20,6 +20,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from base_router import BaseSkillRouter
 from router import LabelSkillRouter
 from models import RoutingContext, RoutingResult
 from schema import Skill, SkillRegistry, SkillSource
@@ -147,3 +148,9 @@ def test_routing_context_and_result_models() -> None:
     assert ctx.max_results == 5
     assert len(result.skills) == 1
     assert result.matched_labels == ["nlp"]
+
+
+def test_label_router_implements_base_interface() -> None:
+    """LabelSkillRouter must be an instance of BaseSkillRouter (ABC contract)."""
+    router = _make_router([_make_skill("s1", labels=["nlp"])])
+    assert isinstance(router, BaseSkillRouter)
