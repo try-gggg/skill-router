@@ -1,8 +1,7 @@
 """
 base_router.py - Abstract base interface for all skill router implementations.
 
-Consumers must depend only on BaseSkillRouter + RoutingContext/RoutingResult,
-never on concrete implementations like LabelSkillRouter directly.
+Consumers must depend only on BaseSkillRouter, never on concrete implementations.
 Future routers (CapabilityRouter, GraphRouter, etc.) are drop-in replacements.
 """
 
@@ -23,7 +22,7 @@ class BaseSkillRouter(ABC):
 
     @abstractmethod
     def route(self, labels: List[str], max_results: int = 10) -> List[Skill]:
-        """Filter and return skills matching the given routing context.
+        """Filter and return skills matching all given labels.
 
         Args:
             labels: Labels every returned skill must carry (intersection).
