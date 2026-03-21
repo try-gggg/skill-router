@@ -108,6 +108,20 @@ def test_max_results_cap_respected() -> None:
     assert len(results) == 5
 
 
+def test_max_results_zero_raises() -> None:
+    """route() raises ValueError when max_results=0."""
+    router = _make_router([_make_skill("s1")])
+    with pytest.raises(ValueError, match="max_results must be >= 1"):
+        router.route([], max_results=0)
+
+
+def test_max_results_negative_raises() -> None:
+    """route() raises ValueError when max_results is negative."""
+    router = _make_router([_make_skill("s1")])
+    with pytest.raises(ValueError, match="max_results must be >= 1"):
+        router.route([], max_results=-1)
+
+
 def test_disabled_skills_excluded() -> None:
     """Skills with enabled=False are never returned, even when labels match."""
     router = _make_router([
