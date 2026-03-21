@@ -37,6 +37,8 @@ class LabelSkillRouter(BaseSkillRouter):
         Returns:
             List of matching Skill objects, length <= max_results.
         """
+        if max_results < 1:
+            raise ValueError(f"max_results must be >= 1, got {max_results}")
         label_set = set(labels)
         results = [
             skill

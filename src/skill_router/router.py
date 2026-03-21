@@ -28,7 +28,7 @@ class LabelSkillRouter(BaseSkillRouter):
     """
 
     def __init__(self, registry: SkillRegistry) -> None:
-        self.registry = registry
+        self._registry = registry
 
     def route(self, labels: List[str], max_results: int = 10) -> List[Skill]:
         """
@@ -42,9 +42,11 @@ class LabelSkillRouter(BaseSkillRouter):
         Returns:
             List of matching Skill objects, up to max_results.
         """
+        if max_results < 1:
+            raise ValueError(f"max_results must be >= 1, got {max_results}")
         results = [
             skill
-            for skill in self.registry.skills
+            for skill in self._registry.skills
             if skill.enabled and all(label in skill.labels for label in labels)
         ]
 

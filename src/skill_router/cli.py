@@ -62,6 +62,7 @@ def route(
     max_results: int = typer.Option(
         10,
         "--max-results",
+        min=1,
         help="Maximum number of results to return.",
     ),
     registry: Path = typer.Option(
@@ -96,7 +97,11 @@ def route(
         raise typer.Exit(code=1)
 
     skill_registry = SkillRegistry(skills=skills)
-    router: BaseSkillRouter = _make_router(router_type, skill_registry)
+    try:
+        router: BaseSkillRouter = _make_router(router_type, skill_registry)
+    except ValueError as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1)
     results = router.route(labels, max_results=max_results)
 
     if not results:
