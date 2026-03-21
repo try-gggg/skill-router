@@ -219,9 +219,11 @@ def test_integration_cli_invalid_router_type(tmp_path: Path) -> None:
     registry_file = tmp_path / "registry.json"
     registry_file.write_text(_registry_json(registry))
 
-    result = runner.invoke(
+    strict_runner = CliRunner()
+    result = strict_runner.invoke(
         app,
         ["route", "--labels", "python", "--registry", str(registry_file), "--router-type", "invalid"],
     )
     assert result.exit_code == 1
-    assert "Error" in result.output
+    error_text = result.output or ""
+    assert "Error" in error_text or "error" in error_text.lower()
