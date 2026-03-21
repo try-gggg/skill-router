@@ -31,7 +31,7 @@ class Skill(BaseModel):
         labels: List of string tags used for label-based filtering and routing.
         version: Semantic version string (e.g. "1.2.0").
         enabled: Whether the skill is active. Defaults to True.
-        source: Origin of the skill — one of "internal", "external", or "clawhub".
+        source: Origin of the skill — one of "internal", "external", "clawhub", or "custom".
         entrypoint: Relative path to the skill's entry file (e.g. SKILL.md).
         updated_at: Timestamp of the last update in UTC.
     """

@@ -8,7 +8,6 @@ some disabled) — no mocking, no external dependencies.
 from __future__ import annotations
 
 import json
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 

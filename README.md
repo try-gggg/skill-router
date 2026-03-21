@@ -18,6 +18,15 @@ Skill routing based on labels for ClawTower — part of the ClawTower project.
 pip install -r requirements.txt
 ```
 
+## Repository Structure Notes
+
+This repository contains two `LabelSkillRouter` implementations:
+
+- **`src/router.py`** — A standalone reference implementation. It is not installed as part of the package and is intended for reference and experimentation only.
+- **`src/skill_router/`** — The installable package. This is the production implementation and the one you should use in any real project.
+
+Both implementations are kept in sync intentionally so that `src/router.py` can serve as a readable, dependency-light reference.
+
 ## Design Decisions
 
 ### 2026-03-21 — Router Interface is Implementation-Agnostic

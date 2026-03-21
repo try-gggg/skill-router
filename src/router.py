@@ -43,6 +43,6 @@ class LabelSkillRouter(BaseSkillRouter):
         results = [
             skill
             for skill in self._registry.skills
-            if skill.enabled and label_set.issubset(set(skill.labels))
+            if skill.enabled and label_set.issubset(skill.labels)
         ]
         return results[:max_results]

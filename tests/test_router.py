@@ -154,3 +154,42 @@ def test_label_router_implements_base_interface() -> None:
     """LabelSkillRouter must be an instance of BaseSkillRouter (ABC contract)."""
     router = _make_router([_make_skill("s1", labels=["nlp"])])
     assert isinstance(router, BaseSkillRouter)
+
+
+# ---------------------------------------------------------------------------
+# Tests for SkillRegistry.find_by_label()
+# ---------------------------------------------------------------------------
+
+
+def test_find_by_label_returns_matching_skills() -> None:
+    """find_by_label returns only skills that carry the requested label."""
+    registry = SkillRegistry(skills=[
+        _make_skill("s1", labels=["python", "testing"]),
+        _make_skill("s2", labels=["python"]),
+        _make_skill("s3", labels=["devops"]),
+    ])
+    results = registry.find_by_label("python")
+    ids = {s.id for s in results}
+    assert ids == {"s1", "s2"}
+    assert "s3" not in ids
+
+
+def test_find_by_label_includes_disabled_skills_when_opted_in() -> None:
+    """find_by_label with enabled_only=False includes disabled skills."""
+    registry = SkillRegistry(skills=[
+        _make_skill("active", labels=["python"], enabled=True),
+        _make_skill("disabled", labels=["python"], enabled=False),
+        _make_skill("other", labels=["devops"], enabled=True),
+    ])
+    # Default (enabled_only=True) excludes disabled
+    default_results = registry.find_by_label("python")
+    default_ids = {s.id for s in default_results}
+    assert "active" in default_ids
+    assert "disabled" not in default_ids
+
+    # enabled_only=False includes disabled skills
+    all_results = registry.find_by_label("python", enabled_only=False)
+    all_ids = {s.id for s in all_results}
+    assert "active" in all_ids
+    assert "disabled" in all_ids
+    assert "other" not in all_ids

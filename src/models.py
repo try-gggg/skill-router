@@ -23,5 +23,3 @@ class RoutingResult(BaseModel):
 
     skills: List[Skill] = Field(default_factory=list, description="Skills satisfying all requested labels")
     matched_labels: List[str] = Field(default_factory=list, description="Labels that were used for filtering")
-
-    model_config = {"arbitrary_types_allowed": True}
