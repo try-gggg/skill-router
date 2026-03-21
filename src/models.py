@@ -2,6 +2,13 @@
 models.py - Routing context and result models for LabelSkillRouter.
 """
 
+# NOTE: This module is a standalone reference file, NOT part of the installed
+# `skill_router` package. It lives in `src/` (not `src/skill_router/`) and uses
+# bare module imports (`from schema import Skill`) that require `src/` to be on
+# sys.path. This is handled automatically by pytest via `pyproject.toml`
+# `pythonpath = ["src"]`. For production use, import from `skill_router.schema`
+# instead.
+
 from __future__ import annotations
 
 from typing import List
