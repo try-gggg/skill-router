@@ -8,12 +8,6 @@ max_results cap, and disabled skills excluded.
 
 from __future__ import annotations
 
-import sys
-import os
-
-# Ensure src/ is on the path so top-level modules (schema, router, models) resolve.
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-
 from datetime import datetime, timezone
 from typing import List
 from unittest.mock import MagicMock

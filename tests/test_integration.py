@@ -224,4 +224,4 @@ def test_integration_cli_invalid_router_type(tmp_path: Path) -> None:
         ["route", "--labels", "python", "--registry", str(registry_file), "--router-type", "invalid"],
     )
     assert result.exit_code == 1
-    assert "Error" in result.output or "error" in result.output.lower() or result.output == ""
+    assert "Error" in result.output
