@@ -9,7 +9,12 @@ description = "Label-based skill routing for ClawTower"
 requires-python = ">=3.10"
 dependencies = [
     "pydantic>=2.0",
+    "typer>=0.9",
+    "rich>=13.0",
 ]
+
+[project.scripts]
+label-skill-router = "skill_router.cli:app"
 
 [project.optional-dependencies]
 dev = [
