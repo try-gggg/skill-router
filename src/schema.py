@@ -50,7 +50,11 @@ class Skill(BaseModel):
 
 
 class SkillRegistry(BaseModel):
-    """In-memory registry of skills. Loading from DB or file is handled by a separate loader/repository layer."""
+    """In-memory registry of skills. Loading from DB or file is handled by a separate loader/repository layer.
+
+    See cli.py for JSON file loading. For DB-backed registries, implement a separate loader
+    that returns ``SkillRegistry(skills=[...])``.
+    """
 
     skills: List[Skill] = Field(default_factory=list, description="All registered skills")
 

@@ -22,7 +22,7 @@ class LabelSkillRouter(BaseSkillRouter):
     Routes skills by label intersection.
 
     Given a SkillRegistry, filters to skills that have ALL the requested
-    labels and are enabled. No ranking or scoring — order is not guaranteed.
+    labels and are enabled. Skills are returned in registry insertion order. No ranking or scoring is applied.
 
     With an empty labels list, all enabled skills are returned.
     """
