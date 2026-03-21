@@ -54,6 +54,14 @@ class SkillRegistry(BaseModel):
 
     skills: List[Skill] = Field(default_factory=list, description="All registered skills")
 
-    def find_by_label(self, label: str) -> List["Skill"]:
-        """Return all skills that have the given label (exact match)."""
-        return [s for s in self.skills if label in s.labels]
+    def find_by_label(self, label: str, enabled_only: bool = True) -> List["Skill"]:
+        """Return all skills that have the given label (exact match).
+
+        Args:
+            label: The label to search for.
+            enabled_only: If True (default), only return enabled skills.
+        """
+        return [
+            s for s in self.skills
+            if label in s.labels and (not enabled_only or s.enabled)
+        ]

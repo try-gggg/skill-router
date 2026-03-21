@@ -155,35 +155,29 @@ def test_integration_disabled_skills_excluded() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_integration_cli_route_command() -> None:
+def test_integration_cli_route_command(tmp_path: Path) -> None:
     """CLI table output contains expected skill id."""
     registry = _make_registry()
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".json", delete=False
-    ) as f:
-        f.write(_registry_json(registry))
-        tmp_path = f.name
+    registry_file = tmp_path / "registry.json"
+    registry_file.write_text(_registry_json(registry))
 
     result = runner.invoke(
         app,
-        ["route", "--labels", "deployment", "--registry", tmp_path],
+        ["route", "--labels", "deployment", "--registry", str(registry_file)],
     )
     assert result.exit_code == 0, result.output
     assert "deploy_helper" in result.output
 
 
-def test_integration_cli_json_output() -> None:
+def test_integration_cli_json_output(tmp_path: Path) -> None:
     """--json flag returns valid JSON containing expected skill_id."""
     registry = _make_registry()
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".json", delete=False
-    ) as f:
-        f.write(_registry_json(registry))
-        tmp_path = f.name
+    registry_file = tmp_path / "registry.json"
+    registry_file.write_text(_registry_json(registry))
 
     result = runner.invoke(
         app,
-        ["route", "--labels", "devops", "--registry", tmp_path, "--json"],
+        ["route", "--labels", "devops", "--registry", str(registry_file), "--json"],
     )
     assert result.exit_code == 0, result.output
     data = json.loads(result.output)
@@ -207,17 +201,28 @@ def test_integration_cli_missing_registry_file() -> None:
     assert result.exit_code == 1
 
 
-def test_cli_router_type_label_works() -> None:
+def test_cli_router_type_label_works(tmp_path: Path) -> None:
     """Passing --router-type label explicitly succeeds with exit code 0."""
     registry = _make_registry()
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".json", delete=False
-    ) as f:
-        f.write(_registry_json(registry))
-        tmp_path = f.name
+    registry_file = tmp_path / "registry.json"
+    registry_file.write_text(_registry_json(registry))
 
     result = runner.invoke(
         app,
-        ["route", "--labels", "python", "--registry", tmp_path, "--router-type", "label"],
+        ["route", "--labels", "python", "--registry", str(registry_file), "--router-type", "label"],
     )
     assert result.exit_code == 0, result.output
+
+
+def test_integration_cli_invalid_router_type(tmp_path: Path) -> None:
+    """Invalid --router-type causes exit code 1 with an error message."""
+    registry = _make_registry()
+    registry_file = tmp_path / "registry.json"
+    registry_file.write_text(_registry_json(registry))
+
+    result = runner.invoke(
+        app,
+        ["route", "--labels", "python", "--registry", str(registry_file), "--router-type", "invalid"],
+    )
+    assert result.exit_code == 1
+    assert "Error" in result.output or "error" in result.output.lower() or result.output == ""

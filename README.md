@@ -26,10 +26,12 @@ All router implementations must satisfy the `BaseSkillRouter` ABC:
 ```python
 class BaseSkillRouter(ABC):
     @abstractmethod
-    def route(self, context: RoutingContext) -> RoutingResult: ...
+    def route(self, labels: List[str], max_results: int = 10) -> List[Skill]: ...
 ```
 
-Consumer code must only depend on `BaseSkillRouter` and `RoutingContext` — never on a concrete class directly. This ensures future routers (capability-based, graph-based, etc.) are drop-in replacements.
+Consumer code must only depend on `BaseSkillRouter` — never on a concrete class directly. This ensures future routers (capability-based, graph-based, etc.) are drop-in replacements.
+
+Note: `RoutingContext` and `RoutingResult` are optional convenience wrappers defined in `src/models.py`. They are not part of the router protocol and are not required by `BaseSkillRouter`.
 
 The CLI accepts `--router-type` (default: `label`) to select the implementation at runtime.
 
