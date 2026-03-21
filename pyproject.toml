@@ -22,6 +22,9 @@ dev = [
     "pytest-cov",
 ]
 
+[project.urls]
+Repository = "https://codeberg.org/Frieren-space/clawtower"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
